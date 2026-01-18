@@ -1,0 +1,262 @@
+*{
+  box-sizing:border-box;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#ffe0ef,#ffd1e6,#fff);
+  color:#4a1230;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+}
+
+.viewPage{
+  width:min(1100px,95vw);
+  padding:18px;
+}
+
+.viewTop{
+  text-align:center;
+  background:rgba(255,255,255,.7);
+  border:1px solid rgba(255,46,132,.18);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:0 10px 30px rgba(255,46,132,.12);
+}
+.viewTop h1{margin:0;font-size:26px}
+.viewTop p{margin:6px 0 0;opacity:.8}
+
+.stage{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.cardHolder{
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+
+.book{
+  width:720px;
+  height:420px;
+  position:relative;
+  perspective:1400px;
+}
+
+/* Inside pages */
+.pages{
+  position:absolute;
+  inset:0;
+  display:flex;
+  border-radius:20px;
+  overflow:hidden;
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(255,46,132,.12);
+  box-shadow:0 10px 30px rgba(255,46,132,.10);
+  transition: opacity .35s ease, transform .35s ease;
+  z-index:2;
+}
+
+.pageSide{
+  width:50%;
+  padding:16px;
+}
+.leftPage{
+  background:#fff;
+  border-right:1px solid rgba(255,46,132,.15);
+}
+.rightPage{
+  background:rgba(255,240,248,.55);
+}
+.insideTitle{
+  margin:0 0 12px;
+  font-size:18px;
+}
+
+.girlImgWrap{
+  width:100%;
+  height:320px;
+  border-radius:18px;
+  overflow:hidden;
+  background:#fff;
+}
+.girlImgWrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* poem */
+.poemBox{
+  height:320px;
+  border-radius:18px;
+  background:rgba(255,255,255,.90);
+  padding:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.poemBox p{
+  margin:0;
+  font-size:18px;
+  line-height:1.55;
+  text-align:center;
+  color:#ff2e84;
+}
+
+/* Front cover */
+.frontCover{
+  position:absolute;
+  width:50%;
+  height:100%;
+  top:0;
+  right:0;
+  border-radius:20px;
+  overflow:hidden;
+  transform-origin:left center;
+  transform:rotateY(0deg);
+  transition:transform 1s ease;
+  z-index:5;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transform-style: preserve-3d;
+}
+
+.frontInner{
+  width:100%;
+  height:100%;
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff7bb7,#ff2e84);
+}
+
+/* ✅ full template (NO CUT) */
+.frontTemplateImg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  z-index:1;
+}
+
+/* user photo window */
+.photoWindow{
+  position:absolute;
+  top:34%;
+  left:50%;
+  transform:translateX(-50%);
+  width:58%;
+  height:42%;
+  z-index:3;
+  overflow:hidden;
+  border-radius:14px;
+}
+.photoWindow img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform-origin:center;
+}
+
+/* text */
+.frontMessage{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:22px;
+  text-align:center;
+  z-index:4;
+  color:white;
+  text-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+.glitterText{
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:.5px;
+  background:linear-gradient(90deg,#fff,#ffe6f3,#fff,#ffd1e6,#fff);
+  background-size:300% 300%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:glitterMove 2.5s linear infinite;
+}
+@keyframes glitterMove{
+  0%{background-position:0% 50%}
+  100%{background-position:100% 50%}
+}
+.frontSub{
+  margin-top:6px;
+  font-weight:800;
+  opacity:.95;
+}
+.frontHint{
+  margin-top:8px;
+  font-size:12px;
+  opacity:.9;
+}
+
+/* OPEN/CLOSE */
+.book.open .frontCover{
+  transform: rotateY(-180deg);
+}
+.book:not(.open) .pages{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(0.98);
+}
+.book.open .pages{
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1);
+}
+
+/* buttons */
+.viewBtns{
+  margin-top:14px;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+.btn{
+  padding:12px 16px;
+  border-radius:14px;
+  border:1px solid rgba(255,46,132,.25);
+  background:#fff;
+  cursor:pointer;
+  font-weight:800;
+}
+.btn.primary{
+  background:linear-gradient(135deg,#ff2e84,#ff7bb7);
+  border:none;
+  color:#fff;
+  box-shadow:0 10px 22px rgba(255,46,132,.25);
+}
+
+/* mobile */
+@media(max-width:900px){
+  .book{width:92vw;height:360px}
+  .girlImgWrap,.poemBox{height:260px}
+}
+.cardHolder{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.book{
+  max-width:720px;
+  width:92vw;      /* ✅ auto responsive */
+  height:420px;
+}
+
+@media(max-width:900px){
+  .book{
+    height:360px;
+  }
+}

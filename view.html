@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Card 💗</title>
+  <link rel="stylesheet" href="view.css" />
+</head>
+
+<body>
+  <div class="viewPage">
+
+    <header class="viewTop">
+      <h1>💗 Love Card</h1>
+      <p>Just open & read ✨</p>
+    </header>
+
+    <div class="stage">
+      <div class="cardHolder">
+
+        <div class="book" id="book">
+
+          <!-- INSIDE PAGES -->
+          <div class="pages">
+            <div class="pageSide leftPage">
+              <h3 class="insideTitle">💞 My Love</h3>
+              <div class="girlImgWrap">
+                <img id="girlImg" alt="Girl"/>
+              </div>
+            </div>
+
+            <div class="pageSide rightPage">
+              <h3 class="insideTitle">📝 আমার কবিতা</h3>
+              <div class="poemBox">
+                <p id="poemPreview"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FRONT COVER -->
+          <div class="frontCover">
+            <div class="frontInner">
+
+              <img id="frontTemplateImg" class="frontTemplateImg" alt="Template"/>
+
+              <div class="photoWindow">
+                <img id="frontImg" alt="Front Photo"/>
+              </div>
+
+              <div class="frontMessage">
+                <div class="glitterText" id="frontTitle">for Aaheli with LOVE</div>
+                <div class="frontSub" id="frontName">Aaheli ✨</div>
+                <div class="frontHint">Tap “Open Card” 💌</div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="viewBtns">
+      <button id="openBtn" class="btn primary">📖 Open Card</button>
+      <button id="closeBtn" class="btn">📕 Close</button>
+    </div>
+  </div>
+
+  <script src="view.js"></script>
+</body>
+</html>

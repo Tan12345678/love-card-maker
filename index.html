@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Card Maker 💗</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brandLogo">💗</div>
+        <div>
+          <h1>Love Card Maker</h1>
+          <p>Choose template • Add photo • Write poem • Open card ✨</p>
+        </div>
+      </div>
+
+      <div class="topBtns">
+        <button id="openBtn" class="btn primary">📖 Open Card</button>
+        <button id="closeBtn" class="btn">📕 Close</button>
+        <button id="shareBtn" class="btn">🔗 Share Link</button>
+      </div>
+    </header>
+
+    <!-- TEMPLATE ROW -->
+    <section class="templates">
+      <div class="templatesTop">
+        <h2>🎨 Card Templates</h2>
+        <div class="hint">➡️ Scroll sideways & select</div>
+      </div>
+
+      <div class="templateRow" id="templateRow"></div>
+    </section>
+
+    <!-- MAIN LAYOUT -->
+    <main class="layout">
+
+      <!-- EDITOR -->
+      <section class="editor">
+
+        <div class="panel">
+          <h3>🖼️ Upload Images</h3>
+
+          <label class="fieldLabel">Front Photo (goes inside blank area)</label>
+          <input id="frontInput" type="file" accept="image/*" />
+
+          <label class="fieldLabel" style="margin-top:12px;">Girl Photo (inside left page)</label>
+          <input id="girlInput" type="file" accept="image/*" />
+        </div>
+
+        <div class="panel">
+          <h3>🔎 Adjust Front Photo</h3>
+
+          <label>Zoom</label>
+          <input id="frontZoom" type="range" min="0.5" max="5" step="0.01" value="1"/>
+
+          <label>Move Left / Right</label>
+          <input id="frontX" type="range" min="-400" max="400" value="0"/>
+
+          <label>Move Up / Down</label>
+          <input id="frontY" type="range" min="-400" max="400" value="0"/>
+
+          <button id="resetFront" class="btn small">Reset Front Photo</button>
+        </div>
+
+        <div class="panel">
+          <h3>🔎 Adjust Girl Photo</h3>
+
+          <label>Zoom</label>
+          <input id="girlZoom" type="range" min="0.5" max="5" step="0.01" value="1"/>
+
+          <label>Move Left / Right</label>
+          <input id="girlX" type="range" min="-400" max="400" value="0"/>
+
+          <label>Move Up / Down</label>
+          <input id="girlY" type="range" min="-400" max="400" value="0"/>
+
+          <button id="resetGirl" class="btn small">Reset Girl Photo</button>
+        </div>
+
+        <div class="panel">
+          <h3>📝 Poem Section (Bangla)</h3>
+
+          <input id="titleInput" class="textInput" placeholder="Front title (যেমন: for Aaheli with LOVE)" />
+          <input id="nameInput" class="textInput" placeholder="Name (যেমন: Aaheli ✨)" />
+
+          <textarea id="poemInput" placeholder="এখানে তোমার কবিতা লিখো...
+যেমনঃ
+তুমি আমার সকাল,
+তুমি আমার রাত...
+💗"></textarea>
+
+          <div class="row">
+            <div class="col">
+              <label>Font Size</label>
+              <input id="fontSize" type="range" min="14" max="36" value="18"/>
+            </div>
+            <div class="col">
+              <label>Text Align</label>
+              <select id="align">
+                <option value="center">Center</option>
+                <option value="left">Left</option>
+                <option value="right">Right</option>
+              </select>
+            </div>
+            <div class="col">
+              <label>Text Color</label>
+              <input id="textColor" type="color" value="#ff2e84"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREVIEW -->
+      <section class="preview">
+        <div class="previewWrap">
+
+          <div class="book" id="book">
+
+            <!-- INSIDE PAGES -->
+            <div class="pages">
+              <div class="pageSide leftPage">
+                <h3 class="insideTitle">💞 My Love</h3>
+                <div class="girlImgWrap">
+                  <img id="girlImg" alt="Girl"/>
+                  <div class="fallback">Girl photo এখানে আসবে</div>
+                </div>
+              </div>
+
+              <div class="pageSide rightPage">
+                <h3 class="insideTitle">📝 আমার কবিতা</h3>
+                <div class="poemBox">
+                  <p id="poemPreview"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FRONT COVER -->
+            <div class="frontCover" id="frontCover">
+              <div class="frontInner">
+
+                <!-- ✅ FULL TEMPLATE IMAGE (never cut) -->
+                <img id="frontTemplateImg" class="frontTemplateImg" alt="Template"/>
+
+                <!-- ✅ FRONT PHOTO WINDOW (blank area) -->
+                <div class="photoWindow" id="photoWindow">
+                  <img id="frontImg" alt="Front Photo"/>
+                  <div class="fallback">Add Photo</div>
+                </div>
+
+                <!-- ✅ Text -->
+                <div class="frontText">
+                  <h2 id="frontTitle">for Aaheli with LOVE</h2>
+                  <p id="frontName">Aaheli ✨</p>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <p class="bottomTip">✨ Template select করো → Photo দাও → Poem লিখো → Open Card চাপো</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
